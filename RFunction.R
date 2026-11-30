@@ -61,6 +61,7 @@ write_meta_pdf <- function(file, uds) {
 # PDF with side-by-side maps of the distribution of the sample and of the
 # population, on the same extent, with a legend of the animals
 write_dist_pdf <- function(file, telemetry, MEAN, PKDE) {
+write_dist_pdf <- function(file, telemetry, MEAN, PKDE, show_error = TRUE) {
   EXT <- extent(list(MEAN, PKDE))
   ids <- sapply(telemetry, function(tel) tel@info$identity)
   n_ind <- length(telemetry)
@@ -70,9 +71,11 @@ write_dist_pdf <- function(file, telemetry, MEAN, PKDE) {
   on.exit(dev.off())
   layout(matrix(1:3, nrow = 1), widths = c(1, 1, 0.4))
   COL_POINTS <- grDevices::adjustcolor(COL, alpha.f = 0.4)
-  plot(telemetry, MEAN, col = COL_POINTS, col.UD = "grey35", ext = EXT)
+  plot(telemetry, MEAN, col = COL_POINTS, col.UD = "grey35", ext = EXT,
+       error = show_error, pch = 20)
   title("Distribution of the sample")
-  plot(telemetry, PKDE, col = COL_POINTS, col.UD = "grey35", ext = EXT)
+  plot(telemetry, PKDE, col = COL_POINTS, col.UD = "grey35", ext = EXT,
+       error = show_error, pch = 20)
   title("Distribution of the population")
   par(mar = c(0, 0, 0, 0))
   plot.new()
@@ -82,7 +85,7 @@ write_dist_pdf <- function(file, telemetry, MEAN, PKDE) {
   )
 }
 
-rFunction <- function(data) {
+rFunction <- function(data, show_error = TRUE) {
   # Population-level estimates need at least 2 individuals. With only one,
   # ctmm still returns results, but the population range is meaningless
   # (it collapses to a tiny area around the locations).
@@ -104,7 +107,7 @@ rFunction <- function(data) {
   MEAN <- mean(data[[2]]) # distribution of the sample
   PKDE <- pkde(data[[3]], data[[2]]) # distribution of the population
   
-  write_dist_pdf(appArtifactPath("dist_of_sample_and_pop.pdf"), data[[3]], MEAN, PKDE)
+  write_dist_pdf(appArtifactPath("dist_of_sample_and_pop.pdf"), data[[3]], MEAN, PKDE, show_error)
 
   # Summary table of the three area estimates (95% contour, with 95% CIs).
   # units = FALSE reports all areas in square meters so they are comparable

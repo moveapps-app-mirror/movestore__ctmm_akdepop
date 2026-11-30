@@ -84,7 +84,9 @@ mean home range area of an individual (this is `mean_individual_area` from
 `dist_of_sample_and_pop.pdf`: maps showing the distribution of the sample and
 the distribution of the population. Each map shows the tracked locations, the
 density of the distribution, the 95% contour line, and its confidence
-interval.
+interval. If **Show location error in plots** is checked, then points will be
+sized relative to their location error (if the data contain location error
+information). Otherwise, points will be drawn a single consistent size.
 
 `dist_sample.gpkg`, `dist_pop.gpkg`: GeoPackages showing the 95% isopleth
 of the distribution of the sample and of the population, respectively.
@@ -99,7 +101,12 @@ line passing through that cell. The coordinates are in the local map
 projection that ctmm uses for the tracking data.
 
 ### Settings
-This App has no settings.
+**Show location error in plots (`show_error`):** If checked, each location in
+`dist_of_sample_and_pop.pdf` is drawn as a circle sized relative to its
+location error. This only has an effect if the tracking data contain location
+error information. Uncheck to draw plain points instead, which can make the
+distributions easier to see when the error circles are large. By default
+location error is shown, if available.
 
 ### Changes in output data
 The input data remain unchanged.
