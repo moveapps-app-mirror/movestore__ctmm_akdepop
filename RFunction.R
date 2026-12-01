@@ -60,7 +60,6 @@ write_meta_pdf <- function(file, uds) {
 
 # PDF with side-by-side maps of the distribution of the sample and of the
 # population, on the same extent, with a legend of the animals
-write_dist_pdf <- function(file, telemetry, MEAN, PKDE) {
 write_dist_pdf <- function(file, telemetry, MEAN, PKDE, show_error = TRUE) {
   EXT <- extent(list(MEAN, PKDE))
   ids <- sapply(telemetry, function(tel) tel@info$identity)
