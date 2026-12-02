@@ -50,10 +50,16 @@ to evaluate whether this property holds for your data.
 The input must contain at least 2 animals.
 
 ### Input type
-`ctmm ud with data`
+`ctmm ud with data`: a list with three elements, as produced by the
+*Autocorrelated Kernel Density Estimate (AKDE)* App:
+
+1. `model`: a list containing the selected `ctmm` model for each animal.
+2. `uds`: a list containing the AKDE utilization distribution (UD, an object
+   of class `UD`) for each animal.
+3. `data`: the tracking data (an object of type `telemetry.list`).
 
 ### Output type
-`ctmm ud with data`
+`ctmm ud with data`: same as input data
 
 ### Artefacts
 `akdepop_summary.csv`: a table of the three area estimates. It contains the
