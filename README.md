@@ -11,23 +11,23 @@ GitHub repository: https://github.com/movestore/ctmm_akdepop
 ## Description
 Estimate the mean home range area of an individual, the joint home range of
 the tracked animals in the sample, and the range of the whole population from
-the aKDE home ranges of a set of tracked animals.
+the AKDE home ranges of a set of tracked animals.
 
 ## Documentation
-This App uses the autocorrelated kernel density estimates (aKDEs) of several
+This App uses the autocorrelated kernel density estimates (AKDEs) of several
 tracked animals to make population-level estimates. It calculates three
 things:
 
 1. **The mean home range area of an individual** in the population, with a
    confidence interval.
 2. **The distribution of the sample**: the joint home range of the sample of
-   tracked animals.
+   tracked animals. The tracked animals represent a sample of the population.
 3. **The distribution of the population**: the estimated range of the whole
    population, accounting for the fact that the tracked animals constitute
    a sample of the overall population.
 
 This App is part of a ctmm Workflow. You must run the *Autocorrelated
-Kernel Density Estimate (aKDE)* App before this one, as its output is
+Kernel Density Estimate (AKDE)* App before this one, as its output is
 necessary to calculate the population estimates.
 
 See the ctmm documentation of [`meta()`][1], [`pkde()`][2] and the
@@ -44,21 +44,22 @@ behavior.
 
 #### Required data properties
 This App is only applicable to data that reflect range-resident behavior. Use
-the *Variogram* App to evaluate whether this property holds for your data.
+the *Variogram* and *Color Locations By Time Related Variables* Apps to
+evaluate whether this property holds for your data.
 
 The input must contain at least 2 animals.
 
 ### Input type
 `ctmm ud with data`: a list with three elements, as produced by the
-*Autocorrelated Kernel Density Estimate (aKDE)* App:
+*Autocorrelated Kernel Density Estimate (AKDE)* App:
 
 1. `model`: a list containing the selected `ctmm` model for each animal.
-2. `uds`: a list containing the aKDE utilization distribution (UD, an object
+2. `uds`: a list containing the AKDE utilization distribution (UD, an object
    of class `UD`) for each animal.
 3. `data`: the tracking data (an object of type `telemetry.list`).
 
 ### Output type
-`ctmm ud with data`: the input, unchanged.
+`ctmm ud with data`: same as input data
 
 ### Artefacts
 `akdepop_summary.csv`: a table of the three area estimates. It contains the
@@ -91,14 +92,17 @@ information). Otherwise, points will be drawn a single consistent size.
 `dist_sample.gpkg`, `dist_pop.gpkg`: GeoPackages showing the 95% isopleth
 of the distribution of the sample and of the population, respectively.
 Each contains three polygons: the estimate and the lower and upper bounds
-of its 95% confidence interval. The coordinates are in the local map
-projection that ctmm uses for the tracking data.
+of its 95% confidence interval.
 
 `dist_sample.tif`, `dist_pop.tif`: the utilization distribution of the sample
 and of the population, respectively, as GeoTIFF rasters. Each cell's value is
 the probability that a randomly chosen animal will be found within the contour
-line passing through that cell. The coordinates are in the local map
-projection that ctmm uses for the tracking data.
+line passing through that cell.
+
+If the input data are in geographic coordinates (lat/lon), then the contours in
+the GeoPackages and the GeoTIFF rasters are in a two-point equidistant
+projection (PROJ: `+proj=tpeqd`) centered on the data. If the input data are
+projected, they keep the input projection.
 
 ### Settings
 **Show location error in plots (`show_error`):** If checked, each location in
@@ -145,7 +149,7 @@ Noonan, M. J., Kays, R., Fagan, W. F., Sheldon, D., & Calabrese, J. M.
 (2022). Population-level inference for home-range areas. *Methods in Ecology
 and Evolution*, 13(5), 1027–1041. https://doi.org/10.1111/2041-210X.13815
 
-The aKDE method is described in Fleming, C. H., Fagan, W. F., Mueller, T.,
+The AKDE method is described in Fleming, C. H., Fagan, W. F., Mueller, T.,
 Olson, K. A., Leimgruber, P., & Calabrese, J. M. (2015). Rigorous home range
 estimation with movement data: A new autocorrelated kernel density estimator.
 *Ecology*, 96(5), 1182–1188. https://doi.org/10.1890/14-2010.1
