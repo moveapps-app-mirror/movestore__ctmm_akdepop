@@ -44,8 +44,8 @@ behavior.
 
 #### Required data properties
 This App is only applicable to data that reflect range-resident behavior. Use
-the *Variogram*  and *Color Locations By Time Related Variables* Apps 
-to evaluate whether this property holds for your data.
+the *Variogram* and *Color Locations By Time Related Variables* Apps to
+evaluate whether this property holds for your data.
 
 The input must contain at least 2 animals.
 
@@ -92,12 +92,17 @@ information). Otherwise, points will be drawn a single consistent size.
 `dist_sample.gpkg`, `dist_pop.gpkg`: GeoPackages showing the 95% isopleth
 of the distribution of the sample and of the population, respectively.
 Each contains three polygons: the estimate and the lower and upper bounds
-of its 95% confidence interval. If the input data are in geographic coordinates (lat/lon), than the AKDE coordinates are in a two-point equidistant projection (PROJ: +proj=tpeqd) centered on the data. If the input data are projected, the results maintain the input projection.
+of its 95% confidence interval.
 
 `dist_sample.tif`, `dist_pop.tif`: the utilization distribution of the sample
 and of the population, respectively, as GeoTIFF rasters. Each cell's value is
 the probability that a randomly chosen animal will be found within the contour
-line passing through that cell. If the input data are in geographic coordinates (lat/lon), than the AKDE coordinates are in a two-point equidistant projection (PROJ: +proj=tpeqd) centered on the data. If the input data are projected, the results maintain the input projection.
+line passing through that cell.
+
+If the input data are in geographic coordinates (lat/lon), then the contours in
+the GeoPackages and the GeoTIFF rasters are in a two-point equidistant
+projection (PROJ: `+proj=tpeqd`) centered on the data. If the input data are
+projected, they keep the input projection.
 
 ### Settings
 **Show location error in plots (`show_error`):** If checked, each location in
